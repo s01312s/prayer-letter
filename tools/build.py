@@ -157,7 +157,7 @@ def navlink(v, cls, arrow):
     return f'<a class="{cls}" href="../{i}/"><small>{arrow}</small>{esc(lab)}</a>'
 SHARE = open(os.path.join(HERE, 'share.html'), encoding='utf-8').read()
 ISSUENAV = '<nav class="inav" aria-label="다른 호">' + navlink(PREV, 'pv', '← 이전 호') + '<a class="all" href="../">모든 편지</a>' + navlink(NEXT, 'nx', '다음 호 →') + '</nav>'
-OG = (f'<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(DESC)}"><meta property="og:image" content="{SITE}thumb.jpg"><meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">' if SITE else '')
+OG = (f'<meta property="og:site_name" content="PRAYER LETTER"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(DESC)}"><meta property="og:image" content="{SITE}thumb.jpg"><meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">' if SITE else '')
 page = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -204,5 +204,22 @@ for u in used:
 im = Image.open(os.path.join(ISSUE, 'img', cover + '.jpg')).convert('RGB'); w, h = im.size
 tw, th = (w, int(w * 630 / 1200)) if h >= w * 630 / 1200 else (int(h * 1200 / 630), h)
 x0, y0 = (w - tw) // 2, int((h - th) * 0.45)
-im.crop((x0, y0, x0 + tw, y0 + th)).resize((1200, 630), Image.LANCZOS).save(os.path.join(OUT, IID, 'thumb.jpg'), quality=82)
+card = im.crop((x0, y0, x0 + tw, y0 + th)).resize((1200, 630), Image.LANCZOS)
+try:
+    if meta.get('card') == 'plain': raise Exception('plain 지정')  # 카톡 등 링크 미리보기 카드: 아래쪽에 어두운 그라데이션 + 제호 (가운데 630px 안에 들어가게)
+    from PIL import ImageDraw, ImageFont
+    fp = os.path.join(HERE, 'fonts', 'Anton-Regular.ttf')
+    grad = Image.new('L', (1, 630), 0)
+    for y in range(630):
+        t = max(0, (y - 300) / 330); grad.putpixel((0, y), int(215 * t ** 1.5))
+    card = Image.composite(Image.new('RGB', (1200, 630), (0, 30, 54)), card, grad.resize((1200, 630)))
+    d = ImageDraw.Draw(card)
+    logo = 'PRAYER LETTER ' + meta.get('year', ''); f = ImageFont.truetype(fp, 92)
+    while d.textlength(logo.strip(), font=f) > 590: f = ImageFont.truetype(fp, f.size - 2)
+    d.text((600, 590), logo.strip(), font=f, fill=(255, 255, 255), anchor='ms')
+    sub = meta.get('issue', '').upper(); fs = ImageFont.truetype(fp, 26)
+    if sub and all(ord(c) < 128 or c == '·' for c in sub):
+        d.text((600, 590 - f.size - 14), '  '.join(sub.split()), font=fs, fill=(255, 255, 255), anchor='ms')
+except Exception as e: print('thumb plain', e)
+card.save(os.path.join(OUT, IID, 'thumb.jpg'), quality=86)
 print(IID, 'ok', len(page), 'images', len(used), 'missing', missing)

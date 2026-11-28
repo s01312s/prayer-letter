@@ -35,7 +35,7 @@ page = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정현민 간사 가정의 기도 편지</title>
 <meta name="description" content="예수전도단 대구 · YMK 정현민 간사 가정의 기도 편지 모음">
-<meta property="og:type" content="website"><meta property="og:title" content="정현민 간사 가정의 기도 편지"><meta property="og:description" content="예수전도단 대구 · YMK 정현민 간사 가정의 기도 편지 모음"><meta property="og:image" content="{SITE}{new[0]}/thumb.jpg"><meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="PRAYER LETTER"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:title" content="정현민 간사 가정의 기도 편지"><meta property="og:description" content="예수전도단 대구 · YMK 정현민 간사 가정의 기도 편지 모음"><meta property="og:image" content="{SITE}{new[0]}/thumb.jpg"><meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +62,7 @@ h2{{font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:.
 .foot a{{color:var(--navy);font-weight:700;text-decoration:none;margin:0 8px}}
 @media(min-width:760px){{.past{{grid-template-columns:1fr 1fr;gap:36px}}.big{{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}}.big img{{grid-row:1 / span 6}}.big .no{{margin-top:0;align-self:end}}.big .btn{{justify-self:start}}}}
 a:focus-visible{{outline:2px solid var(--navy);outline-offset:3px}}
+@supports not (color:light-dark(#000,#fff)){{:root{{--bg:#fff;--ink:#333;--strong:#1f1f1f;--sub:#7a7a7a;--navy:#004e82;--deep:#003960;--red:#ba0000;--line:#e8e8e8;--soft:#f5f6f7}}}}
 </style>
 </head>
 <body>

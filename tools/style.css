@@ -8,6 +8,7 @@
 --bg:light-dark(#ffffff,#16181b);--ink:light-dark(#333333,#e4e4e4);--strong:light-dark(#1f1f1f,#f5f5f5);
 --sub:light-dark(#7a7a7a,#a3a3a3);--navy:light-dark(#004e82,#8cc4ec);--deep:light-dark(#003960,#b9dbf4);
 --red:light-dark(#ba0000,#ff8a80);--line:light-dark(#e8e8e8,#2c2f33);--soft:light-dark(#f5f6f7,#1f2226)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#333;--strong:#1f1f1f;--sub:#7a7a7a;--navy:#004e82;--deep:#003960;--red:#ba0000;--line:#e8e8e8;--soft:#f5f6f7}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}

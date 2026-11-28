@@ -1,4 +1,5 @@
 ---
+card: plain
 title: 2026년 정현민 간사 가정의 기도 편지
 date: 2026년 2월 17일
 cover: p01 | 2025 유스캠프 The Send
