@@ -155,6 +155,7 @@ def navlink(v, cls, arrow):
     if not v: return f'<span class="{cls}"></span>'
     i, _, lab = v.partition('|')
     return f'<a class="{cls}" href="../{i}/"><small>{arrow}</small>{esc(lab)}</a>'
+SHARE = open(os.path.join(HERE, 'share.html'), encoding='utf-8').read()
 ISSUENAV = '<nav class="inav" aria-label="다른 호">' + navlink(PREV, 'pv', '← 이전 호') + '<a class="all" href="../">모든 편지</a>' + navlink(NEXT, 'nx', '다음 호 →') + '</nav>'
 OG = (f'<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(DESC)}"><meta property="og:image" content="{SITE}thumb.jpg"><meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">' if SITE else '')
 page = f'''<!DOCTYPE html>
@@ -181,6 +182,7 @@ page = f'''<!DOCTYPE html>
 </header>
 <figure class="cover"><button class="ph" type="button" aria-label="사진 크게 보기"><img src="img/{cover}.jpg" alt="{esc(cover_cap.strip())}" width="{cw}" height="{ch}" data-pk="top.cover"></button><figcaption data-k="top.covercap">{esc(cover_cap.strip())}</figcaption></figure>
 {chr(10).join(out)}
+{SHARE}
 {ISSUENAV}
 </main>
 <div class="prog" aria-hidden="true"><i></i></div>

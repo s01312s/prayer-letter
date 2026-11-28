@@ -27,6 +27,7 @@ def card(i, big=False):
             f'<span class="no">{esc(m.get("issue", ""))}</span><span class="t">{esc(m["title"])}</span>'
             f'<span class="d">{esc(m["date"])}</span><span class="ds">{esc(m.get("desc", ""))}</span>'
             + ('<span class="btn">편지 읽기 →</span>' if big else '') + '</a>')
+SHARE = open(os.path.join(ROOT, 'tools', 'share.html'), encoding='utf-8').read()
 page = f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -73,6 +74,7 @@ a:focus-visible{{outline:2px solid var(--navy);outline-offset:3px}}
 {card(new[0], True)}
 <h2>지난 편지</h2>
 <div class="past">{''.join(card(i) for i in new[1:])}</div>
+{SHARE}
 <p class="foot"><a href="https://go.missionfund.org/s01312s">정기 후원 안내 ↗</a><a href="https://www.instagram.com/disciple84_/">Instagram @disciple84_ ↗</a></p>
 </main>
 </body>

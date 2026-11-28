@@ -400,6 +400,45 @@ figcaption:empty{display:none}
 <p class="end" data-k="prayer.t14">2026년 11월 29일 · Writer by 정현민 간사</p>
 <p class="end" data-k="prayer.t15">후원 문의 및 기도 요청 : 010-2340-0134 정현민</p>
 </section>
+<aside class="sbx" aria-label="나누기와 구독">
+<style>
+.sbx{margin:72px 0 0;padding:28px 22px;border:1px solid var(--line);border-radius:6px;display:grid;gap:26px;text-align:center}
+.sbx h3{font-family:"Noto Serif KR",serif;font-size:18px;line-height:1.4;color:var(--strong);margin:0 0 6px}
+.sbx p{margin:0 0 14px;font-size:14.5px;line-height:1.7;color:var(--sub)}
+.sbx .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sbx .b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:700 15px "Noto Sans KR",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.sbx .b.f{background:var(--navy);color:var(--bg)}
+.sbx .hint{margin:12px 0 0;font-size:13px}
+.sbx .hint b{color:var(--ink);font-weight:700}
+@media(min-width:760px){.sbx{grid-template-columns:1fr 1fr;gap:0;padding:34px 0}.sbx>div{padding:0 34px}.sbx>div+div{border-left:1px solid var(--line)}}
+</style>
+<div>
+<h3>이 편지 나누기</h3>
+<p>함께 기도해 주실 분께 전해 주세요.</p>
+<div class="row"><button class="b f" type="button" data-share>공유하기</button><button class="b" type="button" data-copy>링크 복사</button></div>
+</div>
+<div>
+<h3>기도편지 받아 보기</h3>
+<p>새 편지가 나오면 링크를 보내 드립니다.</p>
+<div class="row"><a class="b f" href="sms:01023400134?&body=%EA%B8%B0%EB%8F%84%ED%8E%B8%EC%A7%80%20%EA%B5%AC%EB%8F%85%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%20%EC%9D%B4%EB%A6%84%3A%20">문자로 구독 신청</a></div>
+<p class="hint">문자가 안 열리면 <b>010-2340-0134</b>로 ‘기도편지 구독’과 이름을 보내 주세요.</p>
+</div>
+<script>
+(function(){
+  var box=document.currentScript.parentNode, url=location.href.split('#')[0];
+  var sh=box.querySelector('[data-share]'), cp=box.querySelector('[data-copy]');
+  function copy(btn){
+    var done=function(){var t=btn.textContent;btn.textContent='복사했어요 ✓';setTimeout(function(){btn.textContent=t},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){window.prompt('아래 주소를 복사해 주세요',url)})}
+    else{window.prompt('아래 주소를 복사해 주세요',url)}
+  }
+  if(!navigator.share){sh.hidden=true;cp.classList.add('f')}
+  sh.addEventListener('click',function(){navigator.share({title:document.title,url:url}).catch(function(){})});
+  cp.addEventListener('click',function(){copy(cp)});
+})();
+</script>
+</aside>
+
 <nav class="inav" aria-label="다른 호"><a class="pv" href="../2026-02/"><small>← 이전 호</small>2026년 2월 17일</a><a class="all" href="../">모든 편지</a><span class="nx"></span></nav>
 </main>
 <div class="prog" aria-hidden="true"><i></i></div>
