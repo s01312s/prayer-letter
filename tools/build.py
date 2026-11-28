@@ -97,7 +97,7 @@ while i < len(lines):
         elif c == 'season':
             close_sec()
             if out and out[-1] == '<hr>': out.pop()
-            seasons.append(parts[0]); out.append(f'<div class="season" id="s-{parts[0].lower().replace(" ", "-")}"><span class="s-en">{esc(parts[0])}</span><span class="s-ko">{esc(parts[1]) if len(parts) > 1 else ""}</span></div>')
+            seasons.append(parts[0]); out.append(f'<div class="season" data-s="{parts[0].lower().replace(" ", "-")}" id="s-{parts[0].lower().replace(" ", "-")}"><span class="s-en">{esc(parts[0])}</span><span class="s-ko">{esc(parts[1]) if len(parts) > 1 else ""}</span></div>')
         elif c == 'link': out.append(f'<p class="lk"><a class="btn" href="{esc(parts[1])}">{esc(parts[0])} <span aria-hidden="true">↗</span></a></p>')
         elif c == 'support': out.append(f'<div class="support"><p{K()}>{esc(parts[0])}</p><a class="btn fill" href="{esc(parts[1])}">정기 후원하기 <span aria-hidden="true">↗</span></a></div>')
         elif c == 'sign': out.append(f'<p class="sign"{K()}>{esc(rest)}</p>')
@@ -112,7 +112,7 @@ while i < len(lines):
         if mm: sid = mm.group(1); t = t[:mm.start()]
         title, _, when = t.partition('|')
         close_sec(); cur_sec[0] = sid or f's{len(out)}'
-        out.append(f'<section id="{sid}"><div class="sh"><h2{K("h")}>{esc(title.strip())}</h2>' + (f'<p class="when"{K()}>{esc(when.strip())}</p>' if when.strip() else '') + '</div>')
+        out.append(f'<section id="{sid}"' + (f' data-s="{seasons[-1].lower().replace(" ", "-")}"' if seasons else '') + '><div class="sh">'+f'<h2{K("h")}>{esc(title.strip())}</h2>' + (f'<p class="when"{K()}>{esc(when.strip())}</p>' if when.strip() else '') + '</div>')
         section_open = True; continue
     if ln.startswith('> '):
         out.append(f'<blockquote{K()}>{inline(ln[2:])}</blockquote>'); continue
@@ -143,6 +143,8 @@ cover = cover.strip(); cw, ch = size(cover)
 title = meta.get('title', '기도 편지')
 
 CSS = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
+THEME = os.environ.get('THEME', '')
+if THEME: CSS += open(os.path.join(HERE, f'style-{THEME}.css'), encoding='utf-8').read()
 EDIT = os.environ.get('EDIT') == '1'
 JS = open(os.path.join(HERE, 'page.js'), encoding='utf-8').read()
 if not EDIT: JS = JS[:JS.index('/* ---------- 편집')] + '}\n'
@@ -157,6 +159,7 @@ def navlink(v, cls, arrow):
     return f'<a class="{cls}" href="../{i}/"><small>{arrow}</small>{esc(lab)}</a>'
 SHARE = open(os.path.join(HERE, 'share.html'), encoding='utf-8').read()
 ISSUENAV = '<nav class="inav" aria-label="다른 호">' + navlink(PREV, 'pv', '← 이전 호') + '<a class="all" href="../">모든 편지</a>' + navlink(NEXT, 'nx', '다음 호 →') + '</nav>'
+PRET = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">' if THEME else ''
 OG = (f'<meta property="og:site_name" content="PRAYER LETTER"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(DESC)}"><meta property="og:image" content="{SITE}thumb.jpg"><meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">' if SITE else '')
 page = f'''<!DOCTYPE html>
 <html lang="ko">
@@ -169,6 +172,7 @@ page = f'''<!DOCTYPE html>
 <meta name="description" content="{esc(DESC)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+{PRET}
 <style>{CSS}</style>
 </head>
 <body>

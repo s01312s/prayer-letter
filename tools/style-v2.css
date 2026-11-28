@@ -1,0 +1,47 @@
+
+/* ===== 디자인 v2 시안 — 한 단 · 또렷한 글자 · 계절마다 한 가지 색 ===== */
+:root{--ink:light-dark(#191919,#e8e8e8);--strong:light-dark(#000,#fff);--sub:light-dark(#5e5e5e,#a8a8a8);--line:light-dark(#e4e4e4,#2e3135);--soft:light-dark(#f5f5f3,#1f2226);
+--c-winter:light-dark(#1b5fc4,#8ab6ff);--c-spring:light-dark(#19794a,#74d3a0);--c-summer:light-dark(#cf4316,#ff9a78);--c-fall:light-dark(#986000,#e9b65c);--c-all:light-dark(#004e82,#8cc4ec);--acc:var(--c-all)}
+@supports not (color:light-dark(#000,#fff)){:root{--ink:#191919;--strong:#000;--sub:#5e5e5e;--line:#e4e4e4;--soft:#f5f5f3;--c-winter:#1b5fc4;--c-spring:#19794a;--c-summer:#cf4316;--c-fall:#986000;--c-all:#004e82}}
+[data-s=winter]{--acc:var(--c-winter)}[data-s=spring]{--acc:var(--c-spring)}[data-s=summer]{--acc:var(--c-summer)}[data-s=fall]{--acc:var(--c-fall)}
+body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.82;letter-spacing:-.008em}
+main{max-width:664px}
+h1{font-family:inherit;font-weight:700;font-size:clamp(22px,5.6vw,27px);letter-spacing:-.02em}
+.kicker,.date,figcaption,.s-ko,.sub,.end,.vc,.il,.cnt{color:var(--sub)}
+figcaption{font-size:13.5px}
+
+/* 계절: 큰 영어 제목이 그 계절 색을 연다 */
+.season{margin:104px 0 44px;padding:0 0 12px;border-bottom:3px solid var(--acc);align-items:flex-end;justify-content:space-between}
+.s-en{color:var(--acc);font-size:clamp(46px,12vw,68px)}
+.s-ko{font-size:15px;font-weight:600;color:var(--ink);padding-bottom:4px}
+
+/* 꼭지 제목: 날짜(색) 위 · 제목(검정, 굵게) 아래 */
+section{display:block!important}
+.sh{position:static!important;display:flex;flex-direction:column-reverse;margin:0 0 22px}
+h2{font-family:inherit;color:var(--strong);font-weight:800;font-size:clamp(23px,5.8vw,28px);line-height:1.32;letter-spacing:-.025em}
+h2::before{content:none}
+.when{color:var(--acc);font-size:14.5px;font-weight:700;margin:0 0 6px;letter-spacing:0}
+hr{margin:72px 0;border-top-color:var(--line)}
+.heart{color:var(--acc);font-size:28px;margin:38px auto}
+.big{color:var(--strong)}
+blockquote{color:var(--strong);font-weight:600;border-bottom:0;border-left:3px solid var(--acc);text-align:left;padding:2px 0 2px 16px}
+a{color:var(--acc)}
+.btn{border-color:var(--acc);color:var(--acc)}.btn.fill{background:var(--acc);color:var(--bg)}
+.vt{font-weight:700}
+.ig>span:nth-child(2){font-weight:500}
+
+/* 기도 제목: 편지의 결론이라 한 번만 크게 */
+#prayer h2{font-size:clamp(30px,8vw,40px);letter-spacing:-.03em}
+.pray li{font-size:17px;padding-left:44px}
+.pray li::before{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--acc);top:12px}
+.jump a{font-weight:600}
+.inav a{font-family:inherit}
+
+/* 넓은 화면: 글은 한 단 그대로, 사진만 양옆으로 넓게 */
+@media(min-width:960px){
+  main{max-width:664px}
+  .photo,.strip,.vids{margin-left:-110px;margin-right:-110px}
+  .photo .ph img{max-height:80vh}
+  .strip .ph img{height:440px}
+  .s-en{font-size:84px}
+}
