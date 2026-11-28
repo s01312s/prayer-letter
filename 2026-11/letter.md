@@ -2,6 +2,9 @@
 title: 2026년 정현민 간사 가정의 기도 편지
 date: 2026년 11월 29일
 cover: hero | 25-26 킹스키즈 in Thailand
+year: 2026
+issue: ISSUE 03 · 2026 WINTER
+desc: 킹스키즈 태국부터 BATON 유스캠프, THE WAVE, RUN까지 — 올 한 해 다음 세대 가운데 일하신 하나님 이야기
 ---
 
 <!--
