@@ -143,7 +143,8 @@ cover = cover.strip(); cw, ch = size(cover)
 title = meta.get('title', '기도 편지')
 
 CSS = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
-THEME = os.environ.get('THEME', '')
+THEME = os.environ.get('THEME', 'v2')  # 예전 모양으로 돌리려면 THEME=v1
+if THEME == 'v1': THEME = ''
 if THEME: CSS += open(os.path.join(HERE, f'style-{THEME}.css'), encoding='utf-8').read()
 EDIT = os.environ.get('EDIT') == '1'
 JS = open(os.path.join(HERE, 'page.js'), encoding='utf-8').read()

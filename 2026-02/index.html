@@ -9,7 +9,7 @@
 <meta name="description" content="유스캠프, 킹스키즈 호주, Nation 2 Nation, 발리 단기선교까지 — 2025년 사역을 돌아보는 기도 편지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>/* VOICE   편한 말투의 손편지. 조용하고 따뜻하게, 강조는 아껴서
    IDEA    네이버 블로그 기도편지를 잡지처럼 정갈하게 다시 조판한 한 장짜리 편지지
    PICTURE 표지 사진 한 장 + 꼭지마다 현장 사진
@@ -199,6 +199,88 @@ figcaption:empty{display:none}
   #gift{margin:0;padding:34px 34px 14px}
   .inav{margin-top:96px}
 }
+
+/* ===== 디자인 v2 시안 — 한 단 · 또렷한 글자 · 계절마다 한 가지 색 ===== */
+:root{--ink:light-dark(#191919,#e8e8e8);--strong:light-dark(#000,#fff);--sub:light-dark(#5e5e5e,#a8a8a8);--line:light-dark(#e4e4e4,#2e3135);--soft:light-dark(#f5f5f3,#1f2226);
+--c-winter:light-dark(#1b5fc4,#8ab6ff);--c-spring:light-dark(#19794a,#74d3a0);--c-summer:light-dark(#cf4316,#ff9a78);--c-fall:light-dark(#986000,#e9b65c);--c-all:light-dark(#004e82,#8cc4ec);--acc:var(--c-all)}
+@supports not (color:light-dark(#000,#fff)){:root{--ink:#191919;--strong:#000;--sub:#5e5e5e;--line:#e4e4e4;--soft:#f5f5f3;--c-winter:#1b5fc4;--c-spring:#19794a;--c-summer:#cf4316;--c-fall:#986000;--c-all:#004e82}}
+[data-s=winter]{--acc:var(--c-winter)}[data-s=spring]{--acc:var(--c-spring)}[data-s=summer]{--acc:var(--c-summer)}[data-s=fall]{--acc:var(--c-fall)}
+body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.82;letter-spacing:-.008em}
+main{max-width:664px}
+h1{font-family:inherit;font-weight:700;font-size:clamp(22px,5.6vw,27px);letter-spacing:-.02em}
+.kicker,.date,figcaption,.s-ko,.sub,.end,.vc,.il,.cnt{color:var(--sub)}
+figcaption{font-size:13.5px}
+
+/* 계절: 큰 영어 제목이 그 계절 색을 연다 */
+.season{margin:104px 0 44px;padding:0 0 12px;border-bottom:3px solid var(--acc);align-items:flex-end;justify-content:space-between}
+.s-en{color:var(--acc);font-size:clamp(46px,12vw,68px)}
+.s-ko{font-size:15px;font-weight:600;color:var(--ink);padding-bottom:4px}
+
+/* 꼭지 제목: 날짜(색) 위 · 제목(검정, 굵게) 아래 */
+section{display:block!important}
+.sh{position:static!important;display:flex;flex-direction:column-reverse;margin:0 0 22px}
+h2{font-family:inherit;color:var(--strong);font-weight:800;font-size:clamp(23px,5.8vw,28px);line-height:1.32;letter-spacing:-.025em}
+h2::before{content:none}
+.when{color:var(--acc);font-size:14.5px;font-weight:700;margin:0 0 6px;letter-spacing:0}
+hr{margin:72px 0;border-top-color:var(--line)}
+.heart{color:var(--acc);font-size:28px;margin:38px auto}
+.big{color:var(--strong)}
+blockquote{color:var(--strong);font-weight:600;border-bottom:0;border-left:3px solid var(--acc);text-align:left;padding:2px 0 2px 16px}
+a{color:var(--acc)}
+.btn{border-color:var(--acc);color:var(--acc)}.btn.fill{background:var(--acc);color:var(--bg)}
+.vt{font-weight:700}
+.ig>span:nth-child(2){font-weight:500}
+
+/* 기도 제목: 편지의 결론이라 한 번만 크게 */
+#prayer h2{font-size:clamp(30px,8vw,40px);letter-spacing:-.03em}
+.pray li{font-size:17px;padding-left:44px}
+.pray li::before{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--acc);top:12px}
+.jump a{font-weight:600}
+.inav a{font-family:inherit}
+
+/* 넓은 화면: 글은 한 단 그대로, 사진만 양옆으로 넓게 */
+@media(min-width:960px){
+  main{max-width:664px}
+  .photo,.strip,.vids{margin-left:-110px;margin-right:-110px}
+  .photo .ph img{max-height:80vh}
+  .strip .ph img{height:440px}
+  .s-en{font-size:84px}
+}
+
+/* ---- 피드백 반영(11/29): 색은 계절 제목·날짜에만 / 작은 글씨 진하게 / 기도 제목은 따로 떨어진 마무리 ---- */
+:root{--sub:light-dark(#4d4d4d,#b4b4b4)}
+@supports not (color:light-dark(#000,#fff)){:root{--sub:#4d4d4d}}
+.heart{color:var(--c-all)}
+a,.btn{color:var(--c-all)}.btn{border-color:var(--c-all)}.btn.fill{background:var(--c-all);color:var(--bg)}
+blockquote{border-left-color:var(--line)}
+figcaption,.kicker,.date,.vc,.il,.end{font-size:14px}
+.topbar span{font-size:12.5px;color:var(--ink)}
+.when{font-size:15px}
+/* 기도 제목: 우리말을 크게, 영어는 작게. 옅은 바탕으로 본문과 떼어 놓음 */
+#prayer{background:var(--soft);margin:96px -22px 0;padding:56px 22px 40px}
+#prayer .sh{flex-direction:column;margin-bottom:28px}
+#prayer h2{font-size:15px;font-weight:700;letter-spacing:0;color:var(--sub);margin:0 0 4px}
+#prayer .when{font-size:clamp(32px,8.6vw,42px);font-weight:800;line-height:1.2;letter-spacing:-.03em;color:var(--strong);margin:0}
+#prayer .pray li{border-color:light-dark(#dcdcd8,#34373b)}
+#prayer .pray li::before{color:var(--c-all)}
+#prayer .heart{margin:30px auto}
+hr:has(+ #prayer){display:none}
+@media(min-width:720px){#prayer{margin-left:-48px;margin-right:-48px;padding:64px 48px 48px;border-radius:10px}}
+
+/* ---- 피드백 2차(11/29): 본문 숨 쉬게 · 날짜는 제목 아래 회색 · 표지는 한글 제목 먼저 · 손글씨 줄 간격 ---- */
+body{font-size:17.5px;line-height:1.9}
+p{margin-bottom:26px}
+.photo,.strip{margin-bottom:30px}.vids{margin:32px 0 18px}
+.sh{flex-direction:column;margin-bottom:24px}
+.when{color:var(--sub);font-weight:600;font-size:14.5px;margin:7px 0 0;display:flex;align-items:center;gap:8px}
+.when::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.heart{line-height:1.62;font-size:27px;margin:40px auto}
+.hello{line-height:1.6}
+.logo{font-size:clamp(32px,9.4vw,52px);margin-bottom:14px}
+h1{font-size:clamp(25px,6.6vw,31px);font-weight:800;line-height:1.35;margin-bottom:8px}
+.pray li{line-height:1.8;padding-top:16px;padding-bottom:16px}
+#prayer .sh{margin-bottom:28px}
+#prayer .when{display:block;color:var(--strong)}#prayer .when::before{content:none}
 </style>
 </head>
 <body>
