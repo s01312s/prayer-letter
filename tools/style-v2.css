@@ -45,3 +45,23 @@ a{color:var(--acc)}
   .strip .ph img{height:440px}
   .s-en{font-size:84px}
 }
+
+/* ---- 피드백 반영(11/29): 색은 계절 제목·날짜에만 / 작은 글씨 진하게 / 기도 제목은 따로 떨어진 마무리 ---- */
+:root{--sub:light-dark(#4d4d4d,#b4b4b4)}
+@supports not (color:light-dark(#000,#fff)){:root{--sub:#4d4d4d}}
+.heart{color:var(--c-all)}
+a,.btn{color:var(--c-all)}.btn{border-color:var(--c-all)}.btn.fill{background:var(--c-all);color:var(--bg)}
+blockquote{border-left-color:var(--line)}
+figcaption,.kicker,.date,.vc,.il,.end{font-size:14px}
+.topbar span{font-size:12.5px;color:var(--ink)}
+.when{font-size:15px}
+/* 기도 제목: 우리말을 크게, 영어는 작게. 옅은 바탕으로 본문과 떼어 놓음 */
+#prayer{background:var(--soft);margin:96px -22px 0;padding:56px 22px 40px}
+#prayer .sh{flex-direction:column;margin-bottom:28px}
+#prayer h2{font-size:15px;font-weight:700;letter-spacing:0;color:var(--sub);margin:0 0 4px}
+#prayer .when{font-size:clamp(32px,8.6vw,42px);font-weight:800;line-height:1.2;letter-spacing:-.03em;color:var(--strong);margin:0}
+#prayer .pray li{border-color:light-dark(#dcdcd8,#34373b)}
+#prayer .pray li::before{color:var(--c-all)}
+#prayer .heart{margin:30px auto}
+hr:has(+ #prayer){display:none}
+@media(min-width:720px){#prayer{margin-left:-48px;margin-right:-48px;padding:64px 48px 48px;border-radius:10px}}
