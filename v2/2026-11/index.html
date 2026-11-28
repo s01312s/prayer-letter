@@ -267,6 +267,21 @@ figcaption,.kicker,.date,.vc,.il,.end{font-size:14px}
 #prayer .heart{margin:30px auto}
 hr:has(+ #prayer){display:none}
 @media(min-width:720px){#prayer{margin-left:-48px;margin-right:-48px;padding:64px 48px 48px;border-radius:10px}}
+
+/* ---- 피드백 2차(11/29): 본문 숨 쉬게 · 날짜는 제목 아래 회색 · 표지는 한글 제목 먼저 · 손글씨 줄 간격 ---- */
+body{font-size:17.5px;line-height:1.9}
+p{margin-bottom:26px}
+.photo,.strip{margin-bottom:30px}.vids{margin:32px 0 18px}
+.sh{flex-direction:column;margin-bottom:24px}
+.when{color:var(--sub);font-weight:600;font-size:14.5px;margin:7px 0 0;display:flex;align-items:center;gap:8px}
+.when::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.heart{line-height:1.62;font-size:27px;margin:40px auto}
+.hello{line-height:1.6}
+.logo{font-size:clamp(32px,9.4vw,52px);margin-bottom:14px}
+h1{font-size:clamp(25px,6.6vw,31px);font-weight:800;line-height:1.35;margin-bottom:8px}
+.pray li{line-height:1.8;padding-top:16px;padding-bottom:16px}
+#prayer .sh{margin-bottom:28px}
+#prayer .when{display:block;color:var(--strong)}#prayer .when::before{content:none}
 </style>
 </head>
 <body>
